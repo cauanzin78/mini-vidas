@@ -160,9 +160,9 @@ function render(){
 }
 function frame(t){const dt=Math.min((t-last)/16.67||1,2);last=t;if(!paused)movePeople(dt);render();raf=requestAnimationFrame(frame)}
 function resize(){const r=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);render()}
-function screenToWorld(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
-canvas.addEventListener("pointerdown",e=>{const pt=screenToWorld(e);drag={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY,start:pt,moved:false};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true});
+function screenToWorld(e){const r=canvas.getBoundingClientRect();return{x:((e.clientX-r.left)/r.width*W-offsetX)/scale,y:((e.clientY-r.top)/r.height*H-offsetY)/scale}}
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY,moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){const r=canvas.getBoundingClientRect();offsetX=drag.ox+dx/r.width*W;offsetY=drag.oy+dy/r.height*H;render()}});
 canvas.addEventListener("pointerup",e=>{if(!drag)return;const moved=drag.moved;const point=screenToWorld(e);drag=null;if(!moved){let hit=null,dist=22;people.forEach(p=>{const d=Math.hypot(p.x-point.x,p.y-point.y);if(d<dist){hit=p;dist=d}});if(hit)selectPerson(hit.id)}});
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function api(url){const r=await fetch(url);if(!r.ok)throw new Error(await r.text());return r.json()}
