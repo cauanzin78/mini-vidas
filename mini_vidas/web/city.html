@@ -10,7 +10,7 @@
 header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #2b3b30;background:#141e18;gap:14px}
 .brand{display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:11px;background:#e9bd61;color:#27301e;display:grid;place-items:center;font-size:22px}
 h1{font-size:16px;letter-spacing:.09em;margin:0;color:#f3cf81}.sub{font-size:11px;color:var(--muted);margin-top:2px}
-.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}select,button{font:inherit;color:var(--text);background:#26362b;border:1px solid #405543;border-radius:8px;padding:8px 11px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.back{color:#f3cf81;text-decoration:none;border:1px solid #405543;border-radius:8px;padding:8px 11px}.back:hover{border-color:#f3cf81}select,button{font:inherit;color:var(--text);background:#26362b;border:1px solid #405543;border-radius:8px;padding:8px 11px}
 button{cursor:pointer}button:hover{border-color:var(--gold)}button.active{background:#e9bd61;color:#27301e;border-color:#e9bd61}
 main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;padding:16px;max-width:1800px;margin:auto}
 .world-panel{min-width:0;background:#18231b;border:1px solid #304236;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #0004}
@@ -40,7 +40,7 @@ a{color:#f3cf81}
 <body>
 <header>
  <div class="brand"><div class="mark">🏡</div><div><h1>MINI VIDAS</h1><div class="sub">VISÃO DA CIDADE · SIMULAÇÃO 2D</div></div></div>
- <div class="controls"><select id="runSelect" aria-label="Selecionar simulação"><option value="">Carregando simulações…</option></select><button id="reload">↻ Atualizar</button><button id="pause" class="active">Ⅱ Pausar</button></div>
+ <div class="controls"><a class="back" href="/">← Painel</a><select id="runSelect" aria-label="Selecionar simulação"><option value="">Carregando simulações…</option></select><button id="reload">↻ Atualizar</button><button id="pause" class="active">Ⅱ Pausar</button></div>
 </header>
 <main>
  <section class="world-panel">
