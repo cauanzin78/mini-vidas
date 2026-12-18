@@ -34,6 +34,12 @@ def index():
     return FileResponse(HERE / "index.html")
 
 
+@app.get("/cidade")
+def city():
+    """Interface visual 2D da cidade simulada."""
+    return FileResponse(HERE / "city.html")
+
+
 @app.get("/api/runs")
 def runs():
     out = []
